@@ -33,7 +33,30 @@ export async function GET(
       }
     }
 
-    return NextResponse.json({ success: true, data: berkas });
+    if (!berkas) {
+      return NextResponse.json({ error: "Berkas tidak ditemukan" }, { status: 404 });
+    }
+
+    // Ambil keterangan jenis transaksi langsung dari tabel ms_transaksi
+    let jenisTransaksiKeterangan: string | null = null;
+    if (berkas.jnsTransaksi) {
+      const parsedJns = parseInt(String(berkas.jnsTransaksi), 10);
+      if (!isNaN(parsedJns)) {
+        const jt = await prisma.msTransaksi.findFirst({
+          where: { jnsTransaksi: parsedJns },
+          select: { keterangan: true },
+        });
+        jenisTransaksiKeterangan = jt?.keterangan || null;
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      data: {
+        ...berkas,
+        jenisTransaksiKeterangan,
+      },
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

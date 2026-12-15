@@ -19,6 +19,7 @@ export default function SspdDocument({
   pejabat: initialPejabat,
 }: SspdDocumentProps) {
   const [pejabat, setPejabat] = useState<any>(initialPejabat || null);
+  const [jenisTransaksiList, setJenisTransaksiList] = useState<any[]>([]);
 
   useEffect(() => {
     if (!initialPejabat) {
@@ -42,6 +43,23 @@ export default function SspdDocument({
       fetchPejabat();
     }
   }, [initialPejabat]);
+
+  useEffect(() => {
+    if (!berkas?.jenisTransaksiKeterangan) {
+      const fetchJenisTransaksi = async () => {
+        try {
+          const res = await fetch("/api/master/jenis-transaksi");
+          if (res.ok) {
+            const json = await res.json();
+            setJenisTransaksiList(json.data || []);
+          }
+        } catch (e) {
+          console.error("Gagal load jenis transaksi:", e);
+        }
+      };
+      fetchJenisTransaksi();
+    }
+  }, [berkas?.jenisTransaksiKeterangan]);
 
   if (!berkas) return null;
 
@@ -78,7 +96,13 @@ export default function SspdDocument({
   const kecamatanOp = berkas.kecamatanOp || "-";
   const kotaOp = berkas.kotaOp || "TAPANULI SELATAN";
 
-  const jenisTransaksiName = getJenisTransaksiLabel(berkas.jnsTransaksi);
+  const matchedJenisTransaksi = jenisTransaksiList.find(
+    (jt: any) => String(jt.jnsTransaksi) === String(berkas.jnsTransaksi)
+  );
+  const jenisTransaksiName =
+    berkas.jenisTransaksiKeterangan ||
+    matchedJenisTransaksi?.keterangan ||
+    getJenisTransaksiLabel(berkas.jnsTransaksi);
   const terbilangText = terbilang(bphtb);
 
   // Signatory: explicitly prioritize Kepala Badan from ms_pejabat model
