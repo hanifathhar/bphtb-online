@@ -252,6 +252,7 @@ export default function Verifikasi1Page() {
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
               <p className="text-slate-500">Pemohon / Pembeli: <strong className="text-slate-900">{selectedBerkas.namaWpBaru}</strong></p>
               <p className="text-slate-500">NOP: <strong className="text-red-600 font-mono">{selectedBerkas.nop}</strong></p>
+              <p className="text-slate-500">NIB: <strong className="text-slate-800 font-mono">{selectedBerkas.nib || "-"}</strong></p>
               <p className="text-slate-500">Ketetapan BPHTB: <strong className="text-emerald-600">{formatRupiah(selectedBerkas.bphtb)}</strong></p>
             </div>
 

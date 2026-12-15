@@ -383,7 +383,7 @@ export default function DetailBerkasPage({
               )}
             </div>
             <p className="text-xs text-slate-500">
-              NOP: <span className="text-red-600 font-mono">{berkas.nop}</span> • Terdaftar tanggal {berkas.tglBerkas ? new Date(berkas.tglBerkas).toLocaleDateString("id-ID") : "-"}
+              NOP: <span className="text-red-600 font-mono">{berkas.nop}</span> • NIB: <span className="text-slate-700 font-mono font-semibold">{berkas.nib || "-"}</span> • Terdaftar tanggal {berkas.tglBerkas ? new Date(berkas.tglBerkas).toLocaleDateString("id-ID") : "-"}
             </p>
           </div>
         </div>
@@ -609,10 +609,14 @@ export default function DetailBerkasPage({
               Spesifikasi Objek Pajak & Nilai PBB
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
                 <p className="text-slate-500">Nomor Objek Pajak (NOP):</p>
                 <p className="font-bold font-mono text-cyan-700 text-sm">{berkas.nop || "-"}</p>
+              </div>
+              <div>
+                <p className="text-slate-500">Nomor Identifikasi Bidang (NIB):</p>
+                <p className="font-bold font-mono text-slate-800 text-sm">{berkas.nib || "-"}</p>
               </div>
               <div>
                 <p className="text-slate-500">Lokasi Objek Pajak:</p>

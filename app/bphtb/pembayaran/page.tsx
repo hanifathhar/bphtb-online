@@ -638,6 +638,12 @@ export default function PembayaranBphtbPage() {
                   {selectedBerkas.nop}
                 </span>
               </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">NIB:</span>
+                <span className="font-mono text-slate-800 font-semibold">
+                  {selectedBerkas.nib || "-"}
+                </span>
+              </div>
               <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
                 <span className="text-slate-600 font-semibold">Total Tagihan BPHTB:</span>
                 <span className="text-base font-black text-emerald-600">

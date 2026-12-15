@@ -36,6 +36,7 @@ export async function GET(req: Request) {
       where.OR = [
         { noBerkas: { contains: q, mode: "insensitive" } },
         { nop: { contains: q, mode: "insensitive" } },
+        { nib: { contains: q, mode: "insensitive" } },
         { namaWp: { contains: q, mode: "insensitive" } },
         { namaWpBaru: { contains: q, mode: "insensitive" } },
         { kdKohir: { contains: q, mode: "insensitive" } },
@@ -149,6 +150,7 @@ export async function POST(req: Request) {
         noBerkas,
         tglBerkas: body.tglBerkas ? new Date(body.tglBerkas) : new Date(),
         nop: cleanNop,
+        nib: body.nib ? String(body.nib).trim() : null,
 
         // Data WP Lama
         namaWp: body.namaWp,

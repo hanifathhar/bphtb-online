@@ -44,6 +44,7 @@ export default function EditBerkasBphtbPage({
   // Form State
   const [formData, setFormData] = useState<any>({
     nop: "",
+    nib: "",
     namaWp: "",
     nikWp: "",
     npwpWp: "",
@@ -123,6 +124,7 @@ export default function EditBerkasBphtbPage({
           setBerkas(d);
           setFormData({
             nop: d.nop || "",
+            nib: d.nib || "",
             namaWp: d.namaWp || "",
             nikWp: d.nikWp || "",
             npwpWp: d.npwpWp || "",
@@ -579,7 +581,17 @@ export default function EditBerkasBphtbPage({
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:ring-2 focus:ring-blue-500 font-mono font-bold"
               />
             </div>
-            <div className="md:col-span-2">
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Nomor Identifikasi Bidang (NIB)</label>
+              <input
+                type="text"
+                placeholder="Masukkan NIB (opsional)"
+                value={formData.nib}
+                onChange={(e) => setFormData({ ...formData, nib: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:ring-2 focus:ring-blue-500 font-mono"
+              />
+            </div>
+            <div>
               <label className="block font-semibold text-slate-700 mb-1">Letak / Alamat Objek Pajak *</label>
               <input
                 type="text"

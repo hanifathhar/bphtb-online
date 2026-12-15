@@ -321,6 +321,11 @@ export default function DaftarBerkasBphtbPage() {
                       </td>
                       <td className="px-4 py-3.5">
                         <p className="font-mono text-red-600 font-semibold">{item.nop || "-"}</p>
+                        {item.nib && (
+                          <p className="text-[11px] font-mono text-slate-700">
+                            NIB: {item.nib}
+                          </p>
+                        )}
                         <p className="text-[11px] text-slate-500 truncate max-w-[150px]">
                           PPAT: {item.ppat || "-"}
                         </p>

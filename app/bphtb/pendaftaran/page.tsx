@@ -80,6 +80,7 @@ export default function PendaftaranBphtbPage() {
 
     // Step 3: Objek Pajak (NOP)
     nop: "",
+    nib: "",
     lokasiOp: "",
     rtOp: "",
     rwOp: "",
@@ -866,6 +867,19 @@ export default function PendaftaranBphtbPage() {
 
               <div>
                 <label className="block font-semibold text-slate-700 mb-1.5">
+                  Nomor Identifikasi Bidang (NIB)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Masukkan NIB (opsional)"
+                  value={formData.nib}
+                  onChange={(e) => setFormData({ ...formData, nib: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-500 font-mono focus:ring-2 focus:ring-cyan-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1.5">
                   Kecamatan Objek Pajak *
                 </label>
                 <input
@@ -1413,6 +1427,9 @@ export default function PendaftaranBphtbPage() {
                 <div>
                   <p className="text-[11px] text-slate-500">NOP & Lokasi Objek:</p>
                   <p className="font-bold text-red-600 font-mono">{formData.nop || "-"}</p>
+                  {formData.nib && (
+                    <p className="text-[11px] text-slate-600 font-mono">NIB: {formData.nib}</p>
+                  )}
                   <p className="text-[11px] text-slate-500">{formData.kelurahanOp}, {formData.kecamatanOp}</p>
                 </div>
                 <div>

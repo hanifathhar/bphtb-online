@@ -93,6 +93,7 @@ export async function PUT(
 
     const updatePayload: any = {
       nop: cleanNop,
+      nib: body.nib !== undefined ? (body.nib ? String(body.nib).trim() : null) : existing.nib,
       namaWp: body.namaWp,
       nikWp: body.nikWp,
       alamatWp: body.alamatWp,

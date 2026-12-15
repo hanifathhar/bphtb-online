@@ -109,6 +109,7 @@ model TblBphtb {
   tglBerkas DateTime? @default(now()) @map("tgl_berkas")
 
   nop       String?   @db.VarChar(100)
+  nib       String?   @db.VarChar(100)
 
   // Data Wajib Pajak (Penjual / Pemilik Lama)
   namaWp      String? @map("nama_wp") @db.VarChar(100)

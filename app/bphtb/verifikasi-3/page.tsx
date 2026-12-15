@@ -470,6 +470,7 @@ export default function Verifikasi3Page() {
             <div className="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-xs space-y-2">
               <p className="text-slate-700">Wajib Pajak: <strong className="text-slate-900">{selectedBerkas.namaWpBaru}</strong></p>
               <p className="text-slate-700">NOP: <strong className="text-red-600 font-mono">{selectedBerkas.nop}</strong></p>
+              <p className="text-slate-700">NIB: <strong className="text-slate-900 font-mono">{selectedBerkas.nib || "-"}</strong></p>
               <div className="pt-2 border-t border-purple-200 flex justify-between items-center">
                 <span className="text-slate-600">Nilai Ketetapan BPHTB:</span>
                 <span className="text-base font-black text-emerald-600">{formatRupiah(selectedBerkas.bphtb)}</span>
