@@ -89,6 +89,7 @@ export default function SspdDocument({
 
   // Objek Pajak
   const nop = berkas.nop || "-";
+  const nib = berkas.nib || "-";
   const lokasiOp = berkas.lokasiOp || "-";
   const kelurahanOp = berkas.kelurahanOp || "-";
   const rtOp = berkas.rtOp || "000";
@@ -219,18 +220,20 @@ export default function SspdDocument({
         <div className="grid grid-cols-12 gap-y-0.5 text-[10px] mb-1.5">
           <div className="col-span-4 font-semibold">1. Nomor Objek Pajak (NOP) PBB</div>
           <div className="col-span-8 font-mono font-bold">: {nop}</div>
+          <div className="col-span-4 font-semibold">2. Nomor Identifikasi Bidang (NIB)</div>
+          <div className="col-span-8 font-mono font-bold">: {nib}</div>
 
-          <div className="col-span-4 font-semibold">2. Letak Tanah dan atau Bangunan</div>
+          <div className="col-span-4 font-semibold">3. Letak Tanah dan atau Bangunan</div>
           <div className="col-span-8 uppercase">: {lokasiOp}</div>
 
-          <div className="col-span-4 font-semibold">3. Kelurahan/Desa</div>
+          <div className="col-span-4 font-semibold">4. Kelurahan/Desa</div>
           <div className="col-span-3 uppercase">: {kelurahanOp}</div>
-          <div className="col-span-2 font-semibold text-right pr-2">4. RT/RW</div>
+          <div className="col-span-2 font-semibold text-right pr-2">5. RT/RW</div>
           <div className="col-span-3 font-mono">: {rtOp}/{rwOp}</div>
 
-          <div className="col-span-4 font-semibold">5. Kecamatan</div>
+          <div className="col-span-4 font-semibold">6. Kecamatan</div>
           <div className="col-span-3 uppercase">: {kecamatanOp}</div>
-          <div className="col-span-2 font-semibold text-right pr-2">6. Kabupaten/Kota</div>
+          <div className="col-span-2 font-semibold text-right pr-2">7. Kabupaten/Kota</div>
           <div className="col-span-3 uppercase">: {kotaOp}</div>
         </div>
 
