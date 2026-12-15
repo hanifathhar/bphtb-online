@@ -289,7 +289,7 @@ export default function SspdDocument({
           <div className="col-span-7 font-mono font-bold">{formatRupiah(nilaiTransaksi)}</div>
 
           <div className="col-span-5 font-semibold">10. Nomor Sertifikat :</div>
-          <div className="col-span-7 font-mono uppercase">{berkas.scanSertifikat || "-"}</div>
+          <div className="col-span-7 font-mono uppercase"></div>
         </div>
       </div>
 
