@@ -134,7 +134,7 @@ export default function SspdDocument({
             />
           </div>
           <p className="font-bold text-[9px] leading-tight uppercase">
-            BADAN PENGELOLAAN KEUANGAN, PENDAPATAN DAN ASET DAERAH
+            BADAN PENGELOLA KEUANGAN, PENDAPATAN DAN ASET DAERAH
           </p>
         </div>
 
@@ -397,7 +397,7 @@ export default function SspdDocument({
           <div>
             <p className="italic text-[8.5px]">Telah di Verifikasi</p>
             <p className="font-bold leading-tight text-[8px] uppercase">
-              KEPALA BADAN PENGELOLAAN KEUANGAN, PENDAPATAN DAN ASET DAERAH
+              KEPALA BADAN PENGELOLA KEUANGAN, PENDAPATAN DAN ASET DAERAH
             </p>
           </div>
           <div className="mt-auto">
